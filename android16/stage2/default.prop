@@ -1,0 +1,12 @@
+ro.secure=1
+ro.debuggable=0
+persist.service.adb.enable=0
+ro.sf.lcd_density=120
+dalvik.vm.heapsize=16m
+ro.config.nocheckin=yes
+ro.kernel.android.checkjni=0
+keyguard.no_require_sim=true
+ro.setupwizard.mode=DISABLED
+debug.egl.hw=0
+debug.sf.hw=0
+system_init.startsurfaceflinger=0

@@ -1,0 +1,28 @@
+# Android 1.6 init A4. /system and /data were mounted by stage0 from SD files.
+# This stage starts the init probe only; framework services come later.
+on init
+    loglevel 6
+    export PATH /sbin:/system/bin:/system/xbin
+    export LD_LIBRARY_PATH /system/lib
+    export ANDROID_ROOT /system
+    export ANDROID_DATA /data
+    export ANDROID_ASSETS /system/app
+    export EXTERNAL_STORAGE /sdcard
+    symlink /system/etc /etc
+    symlink /sd /sdcard
+    mkdir /data/property 0700 root root
+    mkdir /data/mk500 0755 root root
+    mkdir /data/local 0771 shell shell
+    mkdir /data/local/tmp 0771 shell shell
+    write /proc/1/oom_adj -16
+
+on boot
+    setprop ro.mk500.stage init-a4
+    setprop ro.mk500.storage sd-loop-ext2
+    start mk500_probe
+
+service mk500_probe /sbin/mk500-stage0 --probe
+    user root
+    group root
+    setenv MK500_INIT_PROBE A4
+    oneshot

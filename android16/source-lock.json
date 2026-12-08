@@ -1,0 +1,11 @@
+{
+  "revision": "A5.3",
+  "android_api": 4,
+  "android_reference_tag": "android-1.6_r2",
+  "kernel_repository": "https://android.googlesource.com/kernel/goldfish",
+  "kernel_commit": "4bb8fa001050e579d1f0aedd2de8723a23426fe8",
+  "kernel_machine_id": 49005,
+  "local_kernel_sha256": "5718e54b3ffd1193c793e0664c3ecce21435c2617821c1b4eb382f12146c49d8",
+  "sdk_archive_sha256": "a8c4e3b32269c6b04c2adeabd112fce42f292dab1a40ef3b08ea7d4212be0df4",
+  "toolchain_archive_sha256": "1d0f6b1142ca7499790c3c05221ef8b728fc1ff8322826bf3e20d6acd6133d7a"
+}

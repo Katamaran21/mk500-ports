@@ -1,0 +1,20 @@
+LIBRARY COREDLL.dll
+EXPORTS
+    CloseHandle
+    CreateFileW
+    GetLastError
+    GetModuleFileNameW
+    GetSystemInfo
+    GetSystemMetrics
+    GetVersionExW
+    GlobalMemoryStatus
+    MessageBoxW
+    RegCloseKey
+    RegOpenKeyExW
+    RegQueryValueExW
+    SystemParametersInfoW
+    WideCharToMultiByte
+    WriteFile
+    wsprintfW
+    memset
+    memcpy

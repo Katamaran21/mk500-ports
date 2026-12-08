@@ -1,0 +1,37 @@
+LIBRARY COREDLL.dll
+EXPORTS
+    AllocPhysMem @1486 NONAME
+    CacheRangeFlush @1765 NONAME
+    FreePhysMem @1487 NONAME
+    SetKMode @630 NONAME
+    SetProcPermissions @611 NONAME
+    VirtualCopy @560 NONAME
+    GetSystemMemoryDivision @336 NONAME
+    SetSystemMemoryDivision @337 NONAME
+    LockPages @1161 NONAME
+    UnlockPages @1162 NONAME
+    GetLastError
+    CloseHandle
+    CreateFileW
+    FlushFileBuffers
+    GetFileSize
+    SetFilePointer
+    GetModuleFileNameW
+    GetSystemMetrics
+    GetVersionExW
+    GlobalMemoryStatus
+    LocalAlloc
+    LocalFree
+    MessageBoxW
+    MultiByteToWideChar
+    OutputDebugStringW
+    ReadFile
+    VirtualAlloc
+    VirtualFree
+    WriteFile
+    lstrcpyW
+    lstrcmpiW
+    wsprintfW
+    wcscpy
+    memcpy
+    memset

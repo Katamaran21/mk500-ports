@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.mk500.files" android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="4" android:targetSdkVersion="4" />
+    <application android:label="Файлы SD">
+        <activity android:name=".FilesActivity" android:label="Файлы SD"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

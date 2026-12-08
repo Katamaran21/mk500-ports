@@ -1,0 +1,152 @@
+# Android 1.6 GUI A5. stage0 has mounted the SD loop/ext2 images.
+on init
+    loglevel 6
+    export PATH /sbin:/system/bin:/system/xbin
+    export LD_LIBRARY_PATH /system/lib
+    export ANDROID_ROOT /system
+    export ANDROID_DATA /data
+    export ANDROID_ASSETS /system/app
+    export EXTERNAL_STORAGE /sdcard
+    export BOOTCLASSPATH /system/framework/core.jar:/system/framework/ext.jar:/system/framework/framework.jar:/system/framework/android.policy.jar:/system/framework/services.jar
+    symlink /system/etc /etc
+    symlink /sd /sdcard
+    chown system system /data
+    chmod 0771 /data
+    mkdir /data/misc 01771 system misc
+    mkdir /data/misc/keystore 0770 keystore keystore
+    mkdir /data/local 0771 shell shell
+    mkdir /data/local/tmp 0771 shell shell
+    mkdir /data/data 0771 system system
+    mkdir /data/app 0771 system system
+    mkdir /data/app-private 0771 system system
+    mkdir /data/property 0700 root root
+    mkdir /data/system 0775 system system
+    mkdir /data/dalvik-cache 0771 system system
+    mkdir /data/anr 0777 system system
+    mkdir /data/tombstones 0755 system system
+    mkdir /data/cache 0770 system cache
+    symlink /data/cache /cache
+    mkdir /data/mk500 0755 root root
+    mkdir /sqlite_stmt_journals 01777 root root
+    mount tmpfs tmpfs /sqlite_stmt_journals size=2m
+    chmod 0666 /dev/binder
+    chmod 0666 /dev/ashmem
+    chmod 0660 /dev/graphics/fb0
+    chown system graphics /dev/graphics/fb0
+    chmod 0660 /dev/tty0
+    chown system graphics /dev/tty0
+    chmod 0664 /dev/alarm
+    chown system radio /dev/alarm
+    chown system system /sys/power/wake_lock
+    chown system system /sys/power/wake_unlock
+    chown system system /sys/power/state
+    chmod 0660 /sys/power/wake_lock
+    chmod 0660 /sys/power/wake_unlock
+    chmod 0660 /sys/power/state
+    write /proc/1/oom_adj -16
+    write /proc/sys/vm/overcommit_memory 1
+    mkdir /dev/cpuctl 0755 system system
+    mount cgroup none /dev/cpuctl cpu
+    chown system system /dev/cpuctl/tasks
+    chmod 0777 /dev/cpuctl/tasks
+    write /dev/cpuctl/cpu.shares 1024
+    mkdir /dev/cpuctl/bg_non_interactive 0755 system system
+    chown system system /dev/cpuctl/bg_non_interactive/tasks
+    chmod 0777 /dev/cpuctl/bg_non_interactive/tasks
+    write /dev/cpuctl/bg_non_interactive/cpu.shares 52
+
+on boot
+    ifup lo
+    hostname mk500
+    setrlimit 13 40 40
+    setprop ro.mk500.stage gui-a5.3
+    setprop ro.mk500.storage sd-loop-ext2
+    setprop debug.egl.hw 0
+    setprop system_init.startsurfaceflinger 0
+    setprop ro.FOREGROUND_APP_ADJ 0
+    setprop ro.VISIBLE_APP_ADJ 1
+    setprop ro.SECONDARY_SERVER_ADJ 2
+    setprop ro.BACKUP_APP_ADJ 2
+    setprop ro.HOME_APP_ADJ 4
+    setprop ro.HIDDEN_APP_MIN_ADJ 7
+    setprop ro.CONTENT_PROVIDER_ADJ 14
+    setprop ro.EMPTY_APP_ADJ 15
+    # Values are 4 KiB pages. Reclaim background apps before file-cache thrash.
+    setprop ro.FOREGROUND_APP_MEM 768
+    setprop ro.VISIBLE_APP_MEM 1280
+    setprop ro.SECONDARY_SERVER_MEM 1792
+    setprop ro.BACKUP_APP_MEM 1792
+    setprop ro.HOME_APP_MEM 3072
+    setprop ro.HIDDEN_APP_MEM 4096
+    setprop ro.CONTENT_PROVIDER_MEM 5120
+    setprop ro.EMPTY_APP_MEM 6144
+    write /sys/module/lowmemorykiller/parameters/adj 0,1,2,7,14,15
+    write /sys/module/lowmemorykiller/parameters/minfree 768,1280,1792,4096,5120,6144
+    write /sys/module/lowmemorykiller/parameters/debug_level 1
+    start servicemanager
+    start debuggerd
+    start surfaceflinger
+    start mk500_monitor
+
+on property:sys.mk500.sf_ready=1
+    start mk500_input
+
+on property:sys.mk500.input_ready=1
+    start installd
+    start media
+    start zygote
+
+on property:sys.mk500.shutdown=1
+    stop zygote
+    stop bootanim
+    stop media
+    stop installd
+    stop surfaceflinger
+    stop servicemanager
+    stop debuggerd
+    stop mk500_monitor
+    stop mk500_input
+    start mk500_return
+
+service servicemanager /system/bin/servicemanager
+    user system
+    group system
+
+service debuggerd /system/bin/debuggerd
+    user root
+
+service surfaceflinger /system/bin/surfaceflinger
+    user system
+    group graphics
+
+service bootanim /system/bin/bootanimation
+    user graphics
+    group graphics
+    disabled
+    oneshot
+
+service installd /system/bin/installd
+    socket installd stream 0600 system system
+    user root
+
+service media /system/bin/mediaserver
+    user media
+    group system audio camera graphics inet
+
+service zygote /system/bin/app_process -Xzygote /system/bin --zygote --start-system-server
+    socket zygote stream 0666
+    user root
+
+service mk500_monitor /sbin/mk500-stage0 --monitor
+    user root
+    group root
+    oneshot
+
+service mk500_input /sbin/mk500-stage0 --input
+    user root
+    group root
+
+service mk500_return /sbin/mk500-stage0 --return
+    user root
+    group root
+    oneshot
