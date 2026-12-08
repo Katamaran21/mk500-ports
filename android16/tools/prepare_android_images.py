@@ -170,9 +170,9 @@ def unpack_system(image, root):
     return metadata, total, files
 
 
-def image_file(path, size):
+def image_file(path, size, *, stage=STAGE):
     resolved = path.resolve()
-    if not resolved.is_relative_to(STAGE.resolve()) or path.is_symlink():
+    if not resolved.is_relative_to(stage.resolve()) or path.is_symlink():
         raise RuntimeError('Filesystem target leaves the task directory')
     if path.exists() and not stat.S_ISREG(path.stat().st_mode):
         raise RuntimeError('Filesystem tools require a regular image file')
@@ -181,8 +181,8 @@ def image_file(path, size):
         stream.truncate(size)
 
 
-def create_ext2(path, size, root, metadata, label):
-    image_file(path, size)
+def create_ext2(path, size, root, metadata, label, *, stage=STAGE):
+    image_file(path, size, stage=stage)
     subprocess.run(['mke2fs', '-q', '-F', '-t', 'ext2', '-b', '4096', '-I', '128', '-m', '0',
         '-O', 'none,filetype,sparse_super,large_file', '-L', label, '-d', str(root), str(path)], check=True)
     lines = []

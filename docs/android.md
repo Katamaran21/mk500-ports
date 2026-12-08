@@ -13,6 +13,8 @@ A5.3 is the latest experimental revision. From factory CE 5.0, the ARM loader bo
 
 ## Local Build and Boot
 
+For a quicker route, download the A5.3 build kit from [Releases](https://github.com/Katamaran21/mk500-ports/releases/latest). It reconstructs the original kernel and builds both filesystem images offline from a separately supplied SDK ZIP. No legacy compiler is needed. See [the assembly instructions](../android16/ASSEMBLY.md).
+
 The historical userspace input was `android-1.6_r03-linux.zip`. Verify it against [`source-lock.json`](../android16/source-lock.json); the Android SDK ZIP and SDK-derived filesystem are not provided here. The source reference tag is not a promise that a new AOSP build will be byte-identical to the SDK image.
 
 The original build used Linux/WSL, Python 3.11+, GNU Make, e2fsprogs, the ARM EABI 4.4.0 toolchain, and the Android API 4 SDK; building the loader needs a separate CE ARM SDK. The tools reflect the historical build layout. Prepare a clean data seed instead of importing a used SD image. See `android16/tools/prepare_android_images.py`, `build_init_stage.py`, `build_gui_stage.py`, and `package_android_gui.py` for the stages and prerequisites.
