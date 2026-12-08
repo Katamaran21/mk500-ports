@@ -17,4 +17,8 @@ The historical userspace input was `android-1.6_r03-linux.zip`. Verify it agains
 
 The original build used Linux/WSL, Python 3.11+, GNU Make, e2fsprogs, the ARM EABI 4.4.0 toolchain, and the Android API 4 SDK; building the loader needs a separate CE ARM SDK. The tools reflect the historical build layout. Prepare a clean data seed instead of importing a used SD image. See `android16/tools/prepare_android_images.py`, `build_init_stage.py`, `build_gui_stage.py`, and `package_android_gui.py` for the stages and prerequisites.
 
-For an already assembled `ANDROID16_GUI_RUN` kit, boot from a FAT SD card using `ANDCHECK.EXE` first, then `ANDROID.EXE` only if the check passes. A5.3 adds an Enter long-press return path and reduces background SD I/O. The A5.2 controls and Enter were verified on the device; full A5.3 GUI and long-duration hardware tests are pending.
+For an already assembled `ANDROID16_GUI_RUN` kit, boot from a FAT SD card using `ANDCHECK.EXE` first, then `ANDROID.EXE` only if the check passes. A5.3 adds an Enter long-press return path and reduces background SD I/O.
+
+## Test Status
+
+The project author reports testing A5.3. The environment and features exercised were not specified. Separately, the archived A5.3 QEMU run reached Launcher but did not complete the full GUI regression. The native and ARMv5 Enter checks and the native Browser preference tests passed. The earlier A5.2 reports confirm the floating controls and Enter on a physical MK500.

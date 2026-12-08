@@ -6,7 +6,7 @@ Three ports for the Symbol MK500 micro kiosk (PXA270, 64 MiB RAM). They start fr
 | --- | --- | --- |
 | Windows Embedded CE 6.0 | B4 | The device owner confirmed boot, touchscreen, audio, and body buttons. |
 | Windows Mobile 5.0 | A5 | The device owner confirmed boot, sound, wired internet, and body buttons. |
-| Android 1.6 Donut | A5.3 | Experimental. Launcher ran on hardware in A5; the controls and Enter were verified in A5.2. Full A5.3 hardware testing is pending. |
+| Android 1.6 Donut | A5.3 | The project author reports testing A5.3; the test environment and coverage were not specified. A5.2 controls and Enter were previously verified on the MK500. |
 
 | Windows Mobile 5.0 A5 (emulator) | Android 1.6 A5.3 (QEMU bring-up) |
 | --- | --- |
